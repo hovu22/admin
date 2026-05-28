@@ -1,7 +1,10 @@
 const express = require('express');
-const cors    = require('cors');
-const path    = require('path');
-const morgan  = require('morgan');
+const cors = require('cors');
+const path = require('path');
+const morgan = require('morgan');
+
+const apiRoutes = require('./routes');
+const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -14,15 +17,7 @@ app.use(express.static(path.join(__dirname, 'public/dist')));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ─── Routes ───────────────────────────────────────────────────────────────────
-app.use('/api/auth',       require('./routes/auth'));
-app.use('/api/categories', require('./routes/categories'));
-app.use('/api/products',   require('./routes/products'));
-app.use('/api/orders',     require('./routes/orders'));
-app.use('/api/users',      require('./routes/users'));
-app.use('/api/coupons',    require('./routes/coupons'));
-app.use('/api/reviews',    require('./routes/reviews'));
-app.use('/api/stats',      require('./routes/stats'));
-app.use('/api/settings',   require('./routes/settings'));
+app.use('/api', apiRoutes);
 
 // ─── SPA Fallback ─────────────────────────────────────────────────────────────
 app.get(/.*/, (req, res) => {
@@ -30,10 +25,7 @@ app.get(/.*/, (req, res) => {
 });
 
 // ─── Global Error Handler ─────────────────────────────────────────────────────
-app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ success: false, message: 'Lỗi máy chủ nội bộ.', error: err.message });
-});
+app.use(errorHandler);
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3000;

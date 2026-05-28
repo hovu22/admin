@@ -1,13 +1,7 @@
 const router = require('express').Router();
 const db = require('../database');
 const auth = require('../middleware/auth');
-
-const paginate = (req) => {
-  const page = Math.max(1, parseInt(req.query.page) || 1);
-  const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 10));
-  const offset = (page - 1) * limit;
-  return { page, limit, offset };
-};
+const { paginate, catchDbError, notFound } = require('../utils/routeHelpers');
 
 // GET /api/coupons
 router.get('/', auth, (req, res) => {
@@ -43,8 +37,7 @@ router.post('/', auth, (req, res) => {
     `).run(code.toUpperCase(), name, type, Number(value), Number(min_order) || 0, max_discount ? Number(max_discount) : null, usage_limit ? Number(usage_limit) : null, start_date || null, end_date || null, status || 'active');
     res.json({ success: true, message: 'Tạo mã giảm giá thành công.', id: info.lastInsertRowid });
   } catch (e) {
-    if (e.message.includes('UNIQUE')) return res.status(400).json({ success: false, message: 'Mã coupon đã tồn tại.' });
-    throw e;
+    return catchDbError(res, e, { uniqueMessage: 'Mã coupon đã tồn tại.' });
   }
 });
 
@@ -59,8 +52,7 @@ router.put('/:id', auth, (req, res) => {
     `).run(code.toUpperCase(), name, type, Number(value), Number(min_order) || 0, max_discount ? Number(max_discount) : null, usage_limit ? Number(usage_limit) : null, start_date || null, end_date || null, status, req.params.id);
     res.json({ success: true, message: 'Cập nhật mã giảm giá thành công.' });
   } catch (e) {
-    if (e.message.includes('UNIQUE')) return res.status(400).json({ success: false, message: 'Mã coupon đã tồn tại.' });
-    throw e;
+    return catchDbError(res, e, { uniqueMessage: 'Mã coupon đã tồn tại.' });
   }
 });
 

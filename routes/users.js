@@ -1,13 +1,7 @@
 const router = require('express').Router();
 const db = require('../database');
 const auth = require('../middleware/auth');
-
-const paginate = (req) => {
-  const page = Math.max(1, parseInt(req.query.page) || 1);
-  const limit = Math.min(100, Math.max(1, parseInt(req.query.limit) || 10));
-  const offset = (page - 1) * limit;
-  return { page, limit, offset };
-};
+const { paginate, catchDbError, notFound } = require('../utils/routeHelpers');
 
 // GET /api/users
 router.get('/', auth, (req, res) => {
@@ -46,8 +40,7 @@ router.post('/', auth, (req, res) => {
     const info = db.prepare('INSERT INTO users (name, email, phone, address, status) VALUES (?,?,?,?,?)').run(name, email, phone || '', address || '', status || 'active');
     res.json({ success: true, message: 'Thêm người dùng thành công.', id: info.lastInsertRowid });
   } catch (e) {
-    if (e.message.includes('UNIQUE')) return res.status(400).json({ success: false, message: 'Email đã tồn tại.' });
-    throw e;
+    return catchDbError(res, e, { uniqueMessage: 'Email đã tồn tại.' });
   }
 });
 
@@ -60,8 +53,7 @@ router.put('/:id', auth, (req, res) => {
     db.prepare('UPDATE users SET name=?,email=?,phone=?,address=?,status=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').run(name, email, phone, address, status, req.params.id);
     res.json({ success: true, message: 'Cập nhật thành công.' });
   } catch (e) {
-    if (e.message.includes('UNIQUE')) return res.status(400).json({ success: false, message: 'Email đã tồn tại.' });
-    throw e;
+    return catchDbError(res, e, { uniqueMessage: 'Email đã tồn tại.' });
   }
 });
 

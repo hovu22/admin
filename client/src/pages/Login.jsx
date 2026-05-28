@@ -94,7 +94,7 @@ export default function Login() {
               {loading ? <><i className="fa fa-spinner fa-spin"></i> Đang đăng nhập...</> : <><i className="fa fa-right-to-bracket"></i> Đăng nhập</>}
             </button>
           </form>
-          <div className="hint-box"><strong>Demo:</strong> admin@webadmin.com / admin@123</div>
+          <div className="hint-box"><strong>Demo:</strong> admin@webadmin.com / Admin@123</div>
         </div>
       </div>
     </div>
