@@ -1,0 +1,11 @@
+{
+  "name": "webadmin-workspace",
+  "private": true,
+  "scripts": {
+    "server": "cd webAdmin && npm start",
+    "client-install": "cd webAdmin\\client && npm install",
+    "client-build": "cd webAdmin\\client && npm run build",
+    "build": "cd webAdmin\\client && npm run build",
+    "start": "cd webAdmin && npm start"
+  }
+}
