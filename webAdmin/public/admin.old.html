@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebAdmin – Quản Trị Hệ Thống</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="/css/admin.css"/>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">
+      <span class="logo-name">WebAdmin</span>
+      <span class="logo-ver">v2.0</span>
+    </div>
+    <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Thu gọn sidebar">
+      <i class="fa fa-angles-left"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">CHÍNH</div>
+    <a class="nav-item active" data-page="dashboard" href="#" id="nav-dashboard">
+      <span class="nav-icon"><i class="fa fa-chart-pie"></i></span>
+      <span class="nav-text">Dashboard</span>
+    </a>
+
+    <div class="nav-section-label">QUẢN LÝ</div>
+    <a class="nav-item" data-page="products" href="#" id="nav-products">
+      <span class="nav-icon"><i class="fa fa-box"></i></span>
+      <span class="nav-text">Sản phẩm</span>
+      <span class="nav-badge" id="badge-products"></span>
+    </a>
+    <a class="nav-item" data-page="categories" href="#" id="nav-categories">
+      <span class="nav-icon"><i class="fa fa-tags"></i></span>
+      <span class="nav-text">Danh mục</span>
+    </a>
+    <a class="nav-item" data-page="orders" href="#" id="nav-orders">
+      <span class="nav-icon"><i class="fa fa-bag-shopping"></i></span>
+      <span class="nav-text">Đơn hàng</span>
+      <span class="nav-badge" id="badge-orders"></span>
+    </a>
+    <a class="nav-item" data-page="users" href="#" id="nav-users">
+      <span class="nav-icon"><i class="fa fa-users"></i></span>
+      <span class="nav-text">Người dùng</span>
+    </a>
+    <a class="nav-item" data-page="coupons" href="#" id="nav-coupons">
+      <span class="nav-icon"><i class="fa fa-ticket"></i></span>
+      <span class="nav-text">Mã giảm giá</span>
+    </a>
+    <a class="nav-item" data-page="reviews" href="#" id="nav-reviews">
+      <span class="nav-icon"><i class="fa fa-star"></i></span>
+      <span class="nav-text">Đánh giá</span>
+    </a>
+
+    <div class="nav-section-label">HỆ THỐNG</div>
+    <a class="nav-item" data-page="profile" href="#" id="nav-profile">
+      <span class="nav-icon"><i class="fa fa-user-gear"></i></span>
+      <span class="nav-text">Hồ sơ</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="admin-mini">
+      <div class="admin-avatar" id="sidebar-avatar">A</div>
+      <div class="admin-info">
+        <div class="admin-name" id="sidebar-name">Admin</div>
+        <div class="admin-role" id="sidebar-role">superadmin</div>
+      </div>
+    </div>
+    <button class="btn-logout" id="btn-logout" title="Đăng xuất">
+      <i class="fa fa-right-from-bracket"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-wrap" id="main-wrap">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i class="fa fa-bars"></i>
+      </button>
+      <div class="page-breadcrumb">
+        <span id="breadcrumb-current">Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <i class="fa fa-search"></i>
+        <input type="text" placeholder="Tìm kiếm nhanh..." id="global-search"/>
+      </div>
+      <button class="topbar-btn" id="btn-theme" title="Chuyển theme">
+        <i class="fa fa-moon"></i>
+      </button>
+      <div class="topbar-admin">
+        <div class="ta-avatar" id="topbar-avatar">A</div>
+        <div class="ta-info">
+          <div class="ta-name" id="topbar-name">Admin</div>
+          <div class="ta-role">Quản trị viên</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Pages -->
+  <main class="page-content" id="page-content">
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║         DASHBOARD            ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-sub">Tổng quan hệ thống hôm nay</p>
+        </div>
+        <div class="page-actions">
+          <span class="date-badge"><i class="fa fa-calendar"></i> <span id="today-date"></span></span>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card" id="sc-revenue">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#6C63FF,#9D97FF)"><i class="fa fa-dollar-sign"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Doanh thu</div>
+            <div class="stat-val" id="stat-revenue">–</div>
+            <div class="stat-change positive"><i class="fa fa-arrow-trend-up"></i> Tổng doanh thu</div>
+          </div>
+        </div>
+        <div class="stat-card" id="sc-orders">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#FF6B6B,#FF8E53)"><i class="fa fa-bag-shopping"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Tổng đơn hàng</div>
+            <div class="stat-val" id="stat-orders">–</div>
+            <div class="stat-change warning"><i class="fa fa-clock"></i> <span id="stat-pending"></span> chờ xử lý</div>
+          </div>
+        </div>
+        <div class="stat-card" id="sc-products">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#4ECDC4,#44A08D)"><i class="fa fa-box"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Sản phẩm</div>
+            <div class="stat-val" id="stat-products">–</div>
+            <div class="stat-change danger"><i class="fa fa-triangle-exclamation"></i> <span id="stat-lowstock"></span> sắp hết</div>
+          </div>
+        </div>
+        <div class="stat-card" id="sc-users">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#F7971E,#FFD200)"><i class="fa fa-users"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Người dùng</div>
+            <div class="stat-val" id="stat-users">–</div>
+            <div class="stat-change positive"><i class="fa fa-user-plus"></i> Thành viên hoạt động</div>
+          </div>
+        </div>
+        <div class="stat-card" id="sc-reviews">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)"><i class="fa fa-star"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Đánh giá</div>
+            <div class="stat-val" id="stat-reviews">–</div>
+            <div class="stat-change positive"><i class="fa fa-thumbs-up"></i> Đã xuất bản</div>
+          </div>
+        </div>
+        <div class="stat-card" id="sc-coupons">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#0F2027,#2C5364)"><i class="fa fa-ticket"></i></div>
+          <div class="stat-body">
+            <div class="stat-label">Mã giảm giá</div>
+            <div class="stat-val" id="stat-coupons">–</div>
+            <div class="stat-change positive"><i class="fa fa-bolt"></i> Đang hoạt động</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card" style="flex:2">
+          <div class="chart-header">
+            <span class="chart-title"><i class="fa fa-chart-line"></i> Doanh thu theo tháng</span>
+          </div>
+          <canvas id="revenue-chart" height="200"></canvas>
+        </div>
+        <div class="chart-card" style="flex:1">
+          <div class="chart-header">
+            <span class="chart-title"><i class="fa fa-chart-donut"></i> Trạng thái đơn hàng</span>
+          </div>
+          <canvas id="orders-chart" height="200"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="bottom-row">
+        <div class="table-card" style="flex:1.5">
+          <div class="tc-header">
+            <span class="tc-title"><i class="fa fa-clock-rotate-left"></i> Đơn hàng gần đây</span>
+            <button class="tc-action" onclick="navigate('orders')">Xem tất cả</button>
+          </div>
+          <div id="recent-orders-table"></div>
+        </div>
+        <div class="table-card" style="flex:1">
+          <div class="tc-header">
+            <span class="tc-title"><i class="fa fa-trophy"></i> Top sản phẩm bán chạy</span>
+            <button class="tc-action" onclick="navigate('products')">Xem tất cả</button>
+          </div>
+          <div id="top-products-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║          PRODUCTS            ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-products">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Sản phẩm</h1>
+          <p class="page-sub">Thêm, sửa, xóa sản phẩm</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="btn-add-product">
+            <i class="fa fa-plus"></i> Thêm sản phẩm
+          </button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="product-search" placeholder="Tìm sản phẩm..." class="filter-search"/>
+        </div>
+        <select id="product-cat-filter" class="filter-select">
+          <option value="">Tất cả danh mục</option>
+        </select>
+        <select id="product-status-filter" class="filter-select">
+          <option value="">Tất cả trạng thái</option>
+          <option value="active">Đang bán</option>
+          <option value="inactive">Ngừng bán</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="data-table-wrap" id="products-table-wrap">
+          <div class="loading-state"><i class="fa fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+        <div class="pagination-wrap" id="products-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║         CATEGORIES           ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-categories">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Danh mục</h1>
+          <p class="page-sub">Thêm, sửa, xóa danh mục sản phẩm</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="btn-add-category">
+            <i class="fa fa-plus"></i> Thêm danh mục
+          </button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="category-search" placeholder="Tìm danh mục..." class="filter-search"/>
+        </div>
+        <select id="category-status-filter" class="filter-select">
+          <option value="">Tất cả trạng thái</option>
+          <option value="active">Hoạt động</option>
+          <option value="inactive">Ẩn</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="data-table-wrap" id="categories-table-wrap">
+          <div class="loading-state"><i class="fa fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+        <div class="pagination-wrap" id="categories-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║           ORDERS             ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-orders">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Đơn hàng</h1>
+          <p class="page-sub">Theo dõi và xử lý đơn hàng</p>
+        </div>
+      </div>
+      <div class="order-status-tabs" id="order-status-tabs">
+        <button class="ostab active" data-status="">Tất cả</button>
+        <button class="ostab" data-status="pending">Chờ xử lý</button>
+        <button class="ostab" data-status="confirmed">Đã xác nhận</button>
+        <button class="ostab" data-status="shipping">Đang giao</button>
+        <button class="ostab" data-status="delivered">Đã giao</button>
+        <button class="ostab" data-status="cancelled">Đã hủy</button>
+      </div>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="order-search" placeholder="Tìm theo mã đơn, tên, email..." class="filter-search"/>
+        </div>
+      </div>
+      <div class="table-card">
+        <div class="data-table-wrap" id="orders-table-wrap">
+          <div class="loading-state"><i class="fa fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+        <div class="pagination-wrap" id="orders-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║           USERS              ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-users">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Người dùng</h1>
+          <p class="page-sub">Xem và cập nhật thông tin khách hàng</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="btn-add-user">
+            <i class="fa fa-user-plus"></i> Thêm người dùng
+          </button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="user-search" placeholder="Tìm tên, email, phone..." class="filter-search"/>
+        </div>
+        <select id="user-status-filter" class="filter-select">
+          <option value="">Tất cả trạng thái</option>
+          <option value="active">Hoạt động</option>
+          <option value="banned">Bị khóa</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="data-table-wrap" id="users-table-wrap">
+          <div class="loading-state"><i class="fa fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+        <div class="pagination-wrap" id="users-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║          COUPONS             ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-coupons">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Mã giảm giá</h1>
+          <p class="page-sub">Tạo và quản lý voucher khuyến mãi</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="btn-add-coupon">
+            <i class="fa fa-plus"></i> Tạo mã giảm giá
+          </button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="coupon-search" placeholder="Tìm mã, tên..." class="filter-search"/>
+        </div>
+        <select id="coupon-status-filter" class="filter-select">
+          <option value="">Tất cả</option>
+          <option value="active">Đang hoạt động</option>
+          <option value="inactive">Đã tắt</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="data-table-wrap" id="coupons-table-wrap">
+          <div class="loading-state"><i class="fa fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+        <div class="pagination-wrap" id="coupons-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║          REVIEWS             ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-reviews">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quản lý Đánh giá</h1>
+          <p class="page-sub">Kiểm duyệt đánh giá từ khách hàng</p>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="search-input-wrap">
+          <i class="fa fa-search"></i>
+          <input type="text" id="review-search" placeholder="Tìm người dùng, nội dung..." class="filter-search"/>
+        </div>
+        <select id="review-status-filter" class="filter-select">
+          <option value="">Tất cả</option>
+          <option value="published">Hiển thị</option>
+          <option value="hidden">Đã ẩn</option>
+        </select>
+        <select id="review-rating-filter" class="filter-select">
+          <option value="">Tất cả sao</option>
+          <option value="5">⭐⭐⭐⭐⭐ 5 sao</option>
+          <option value="4">⭐⭐⭐⭐ 4 sao</option>
+          <option value="3">⭐⭐⭐ 3 sao</option>
+          <option value="2">⭐⭐ 2 sao</option>
+          <option value="1">⭐ 1 sao</option>
+        </select>
+      </div>
+      <div class="table-card">
+        <div class="data-table-wrap" id="reviews-table-wrap">
+          <div class="loading-state"><i class="fa fa-spinner fa-spin"></i> Đang tải...</div>
+        </div>
+        <div class="pagination-wrap" id="reviews-pagination"></div>
+      </div>
+    </div>
+
+    <!-- ╔══════════════════════════════╗ -->
+    <!-- ║           PROFILE            ║ -->
+    <!-- ╚══════════════════════════════╝ -->
+    <div class="page hidden" id="page-profile">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Hồ sơ cá nhân</h1>
+          <p class="page-sub">Cập nhật thông tin tài khoản admin</p>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-avatar-display">A</div>
+            <div class="profile-avatar-name" id="profile-display-name">Admin</div>
+            <div class="profile-avatar-role" id="profile-display-role">superadmin</div>
+          </div>
+          <form id="profile-form" class="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Họ và tên</label>
+                <input type="text" id="pf-name" class="form-input" placeholder="Nhập tên..."/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="pf-email" class="form-input" placeholder="email@example.com"/>
+              </div>
+            </div>
+            <div class="divider-h"></div>
+            <h3 class="section-subtitle"><i class="fa fa-lock"></i> Đổi mật khẩu</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Mật khẩu hiện tại</label>
+                <input type="password" id="pf-current-pw" class="form-input" placeholder="••••••••"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mật khẩu mới</label>
+                <input type="password" id="pf-new-pw" class="form-input" placeholder="Tối thiểu 6 ký tự"/>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Lưu thay đổi</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /page-content -->
+</div><!-- /main-wrap -->
+
+<!-- ═══ MODAL ═══════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-title">Modal</h3>
+      <button class="modal-close" id="modal-close"><i class="fa fa-xmark"></i></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer"></div>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═════════════════════════════════════════════════════════════════ -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<!-- ═══ CONFIRM DIALOG ═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="confirm-overlay">
+  <div class="modal confirm-modal">
+    <div class="confirm-icon" id="confirm-icon"><i class="fa fa-triangle-exclamation"></i></div>
+    <h3 class="confirm-title" id="confirm-title">Xác nhận xóa</h3>
+    <p class="confirm-msg" id="confirm-msg">Bạn có chắc muốn thực hiện hành động này?</p>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="confirm-cancel">Hủy bỏ</button>
+      <button class="btn btn-danger" id="confirm-ok">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
